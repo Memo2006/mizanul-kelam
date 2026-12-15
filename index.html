@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mîzânü'l-Kelâm | Kelam ve Felsefi Tahkik Platformu</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a1128" />
+  <style>
+    :root {
+      --bg-dark: #060b19;
+      --bg-navy: #0a1128;
+      --card-navy: #111c3d;
+      --card-hover: #16244f;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background-color: var(--bg-navy);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .nav-tab.active,
+    .nav-tab:hover {
+      background: var(--card-navy);
+      color: var(--gold);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-navy);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg-navy);
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .forum-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 840px) {
+      .forum-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .cat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--card-navy);
+      color: var(--gold);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-navy);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .topic-card {
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .topic-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .topic-title {
+      font-size: 1.14rem;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .box-claim {
+      background: rgba(239, 68, 68, 0.08);
+      border-left: 3px solid var(--danger);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .box-answer {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--success);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .box-modern {
+      background: rgba(59, 130, 246, 0.08);
+      border-left: 3px solid #3b82f6;
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .syllogism {
+      background: var(--card-navy);
+      padding: 11px 13px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topic-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comments-area {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+
+    .comments-area.open {
+      display: block;
+    }
+
+    .comment-item {
+      background: var(--card-navy);
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .comment-author {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+    }
+
+    /* Sözlük & Simülatör Kartları */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .term-card {
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .term-card h4 {
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .sim-box {
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .sim-step {
+      background: var(--card-navy);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-navy);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-icon">MK</div>
+        <div>
+          <h1>Mîzânü'l-Kelâm</h1>
+          <span>Kelam, Mantık ve Ateist İtirazlara Tahkik Forumu</span>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-view="forumView">Münazara Forumu</button>
+        <button class="nav-tab" data-view="simView">İlzam Simülatörü</button>
+        <button class="nav-tab" data-view="glossaryView">Kelam Istılahları</button>
+      </div>
+
+      <div class="auth-bar" id="authBar"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 1. SEKME: FORUM -->
+    <section id="forumView" class="view-section active">
+      <div class="forum-grid">
+        <aside>
+          <div class="panel">
+            <div class="panel-title">İlim Dalları</div>
+            <ul class="cat-list" id="catList">
+              <li><button class="cat-btn active" data-cat="all"><span>Tümü</span><span id="cnt-all">0</span></button></li>
+              <li><button class="cat-btn" data-cat="ispat"><span>İsbât-ı Vâcib (Varlık)</span><span id="cnt-ispat">0</span></button></li>
+              <li><button class="cat-btn" data-cat="itiraz"><span>Ateist İtirazlara Cevap</span><span id="cnt-itiraz">0</span></button></li>
+              <li><button class="cat-btn" data-cat="bilim"><span>Bilim ve Kozmoloji</span><span id="cnt-bilim">0</span></button></li>
+              <li><button class="cat-btn" data-cat="bilinc"><span>Zihin, İrade ve Ahlak</span><span id="cnt-bilinc">0</span></button></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Metodoloji</div>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">
+              Müzakereler <strong>Klasik Kelam</strong> (Eş'arî / Mâtürîdî), <strong>Modern Bilim/Felsefe</strong> ve <strong>Mantıksal Kıyas</strong> (Öncüller + Netice) düzeninde yürütülür.
+            </p>
+          </div>
+        </aside>
+
+        <main>
+          <div class="toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Delil, kavram veya itiraz ara (Hudûs, Teselsül, Kötülük, Evrim, Bilinç)..." />
+            <button class="btn btn-gold" id="newTopicBtn">+ Yeni Başlık Aç</button>
+          </div>
+          <div id="topicsContainer"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- 2. SEKME: İLZAM SİMÜLATÖRÜ -->
+    <section id="simView" class="view-section">
+      <div class="sim-box">
+        <div class="panel-title">Adım Adım Kelâmî İlzam (Münazara) Simülatörü</div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+          Bir ateist/materyalist iddia seçin ve klasik kelam mantığının iddiayı adım adım nasıl çürüttüğünü inceleyin.
+        </p>
+        <div class="form-group">
+          <label>Tartışılacak İddiayı Seçin:</label>
+          <select id="simSelect">
+            <option value="0">"Evren ezeli olabilir, bir başlangıca gerek yoktur."</option>
+            <option value="1">"Her şeyin yaratıcısı varsa Tanrı'yı kim yarattı?"</option>
+            <option value="2">"Bilim her şeyi açıklıyor, Tanrı'ya yer kalmadı."</option>
+            <option value="3">"Dünyada bunca acı varken mutlak iyi bir Tanrı olamaz."</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" id="nextSimStepBtn">Sonraki Mantık Adımını Göster</button>
+        <button class="btn" id="resetSimBtn">Sıfırla</button>
+        <div id="simOutput"></div>
+      </div>
+    </section>
+
+    <!-- 3. SEKME: SÖZLÜK -->
+    <section id="glossaryView" class="view-section">
+      <div class="panel">
+        <div class="panel-title">Temel Kelam ve Mantık Istılahları</div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Giriş Modalı -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3 id="authModalTitle">E-posta ile Giriş Yap</h3>
+      <div class="form-group" id="nameGroup" style="display: none;">
+        <label>Ad Soyad / Müstear</label>
+        <input type="text" id="authName" placeholder="Örn: İmam Cüveynî Talebesi" />
+      </div>
+      <div class="form-group">
+        <label>E-posta Adresi</label>
+        <input type="email" id="authEmail" placeholder="ornek@mail.com" />
+      </div>
+      <div class="form-group">
+        <label>Şifre</label>
+        <input type="password" id="authPass" placeholder="En az 4 karakter" />
+      </div>
+      <div style="font-size: 0.8rem; margin-bottom: 10px;">
+        <a href="#" id="toggleAuthMode" style="color: var(--gold);">Hesabın yok mu? E-posta ile kayıt ol</a>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="closeAuthModal">İptal</button>
+        <button class="btn btn-gold" id="submitAuth">Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yeni Konu Modalı -->
+  <div class="modal-backdrop" id="topicModal">
+    <div class="modal">
+      <h3>Yeni Münazara Başlığı Aç</h3>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="topicCat">
+          <option value="ispat">İsbât-ı Vâcib (Varlık)</option>
+          <option value="itiraz">Ateist İtirazlara Cevap</option>
+          <option value="bilim">Bilim ve Kozmoloji</option>
+          <option value="bilinc">Zihin, İrade ve Ahlak</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Başlık</label>
+        <input type="text" id="topicTitleInput" placeholder="Münazara başlığını girin..." />
+      </div>
+      <div class="form-group">
+        <label>Ateist İtiraz / Soru</label>
+        <textarea id="topicClaimInput" rows="2" placeholder="Karşıt görüşün iddiasını yazın..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Klasik Kelam Cevabı</label>
+        <textarea id="topicAnswerInput" rows="3" placeholder="Kelâmî delil ve tahkiki yazın..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Modern Bilim / Felsefe Desteği</label>
+        <textarea id="topicModernInput" rows="2" placeholder="Çağdaş felsefe veya bilim verisi..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Mantıksal Kıyas</label>
+        <input type="text" id="topicLogicInput" placeholder="1. Öncül + 2. Öncül = Netice" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="closeTopicModal">Vazgeç</button>
+        <button class="btn btn-gold" id="saveTopicBtn">Yayınla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultTopics = [
+      {
+        id: 1,
+        cat: "ispat",
+        catLabel: "İsbât-ı Vâcib",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "Hudûs Delili: Evrenin Ezeli Olmasının Aklen İmkânsızlığı",
+        claim: "İtiraz: Madde ve enerji ezelidir; evrenin bir başlangıcı ve yaratıcısı olması gerekmez.",
+        answer: "Klasik Kelam: Evrendeki her cisim hareket, sükûn ve değişim (araz) taşır. Arazlardan ayrılmayan her şey sonradan meydana gelmiştir (hâdistir). Ayrıca geçmişte sonsuz sayıda olayın tamamlanıp bugüne ulaşması (bilfiil sonsuzluk) aklen muhaldir.",
+        modern: "Modern Kozmoloji: Büyük Patlama (Big Bang) teorisi, evrenin genişlemesi (Hubble yasası) ve termodinamiğin 2. yasası (entropi), evrenin sonlu bir geçmişe sahip olduğunu bilimsel olarak doğrulamaktadır.",
+        logic: "1. Öncül: Değişen ve sınırlı olan her şey hâdistir. | 2. Öncül: Evren sürekli değişim halindedir. | Netice: Evren sonradan yaratılmıştır ve bir Muhdis'e (Yaratıcıya) muhtaçtır.",
+        likes: 64,
+        comments: [
+          { author: "Mâtürîdî Talebesi", text: "İmam Mâtürîdî Kitâbü't-Tevhîd'de zıt tabiatların bir cisimde zorla bir arada tutulmasını da hudûs delili olarak işler." }
+        ]
+      },
+      {
+        id: 2,
+        cat: "ispat",
+        catLabel: "İsbât-ı Vâcib",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "İmkân Delili ve Teselsülün İptali",
+        claim: "İtiraz: Her şeyi bir önceki sebep doğurmuşsa, bu sebep-sonuç zinciri sonsuza kadar gidebilir; İlk Sebep gerekmez.",
+        answer: "Klasik Kelam: Varlığı kendinden olmayan her şey 'mümkün'dür; var olması da yok olması da eşittir. Mümkün varlıklardan oluşan zincir sonsuza dek uzasa bile tamamı yine 'mümkün' kalır. Sonsuz sayıda sıfırın toplamı yine sıfırdır. Zincire varlık veren Vâcibü'l-Vücûd (Zorunlu Varlık) şarttır.",
+        modern: "Analitik Felsefe: Leibniz ve çağdaş olumsallık (contingency) argümanlarına göre, evrendeki hiçbir olumsal varlık kendi varoluşunun yeterli sebebini içinde taşımaz; açıklama zinciri zorunlu bir varlıkta durmak zorundadır.",
+        logic: "1. Öncül: Mümkün varlık kendi varlığını tercih edemez. | 2. Öncül: Sebepler zincirinin sonsuza gitmesi (teselsül) batıldır. | Netice: Zincir, varlığı zatından olan Zorunlu Varlık'ta son bulur.",
+        likes: 58,
+        comments: []
+      },
+      {
+        id: 3,
+        cat: "itiraz",
+        catLabel: "Ateist İtirazlara Cevap",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "Kötülük Problemi (Şer ve İmtihan Hikmeti)",
+        claim: "İtiraz: Mutlak iyi ve mutlak kudret sahibi bir Tanrı varsa dünyada neden acı, hastalık ve zulüm var?",
+        answer: "Klasik Kelam: İyilik ve adalet gibi ahlaki değerlerin anlam kazanması, insanın özgür iradesiyle (kesb) seçim yapabilmesine bağlıdır. İmtihan dünyasında kötülük ihtimalinin kaldırılması, özgür iradenin iptali demektir. Cüz'î şerlerin arkasında küllî hikmetler bulunur.",
+        modern: "Çağdaş Din Felsefesi: Alvin Plantinga'nın 'Özgür İrade Savunması'na göre, ahlaki iyiliği seçebilen özgür varlıklar yaratmak, onların kötülüğü seçme ihtimalini de mantıken gerektirir; bu durum ilahi kudretle çelişmez.",
+        logic: "1. Öncül: Ahlaki imtihan için özgür irade ve zıt seçenekler gereklidir. | 2. Öncül: Sınırlı insan aklı tüm hikmetleri kuşatamaz. | Netice: Dünyadaki elem, İlahi hikmet ve adaletle çelişmez.",
+        likes: 72,
+        comments: []
+      },
+      {
+        id: 4,
+        cat: "itiraz",
+        catLabel: "Ateist İtirazlara Cevap",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "'Tanrı'yı Kim Yarattı?' Kategori Hatası",
+        claim: "İtiraz: Her şeyin bir yaratıcısı varsa Tanrı'nın da bir yaratıcısı olmalıdır.",
+        answer: "Klasik Kelam: Önerme yanlıştır; 'Her şeyin yaratıcısı vardır' değil, 'Sonradan var olan (hâdis) her şeyin yaratıcısı vardır' denir. Tanrı yaratılmış (mahlûk) değil, yaratıcıdır (Hâlık). Yaratılmış olsaydı zaten mümkün varlık olurdu.",
+        modern: "Mantık Felsefesi: Gilbert Ryle'ın tanımladığı 'kategori hatası'dır. 'Bekâr bir erkeğin eşi kimdir?' sorusu nasıl tanım gereği geçersizse, ezeli ve yaratılmamış olan Zorunlu Varlık için 'yaratıcısı kimdir?' sorusu da mantıksal olarak geçersizdir.",
+        logic: "1. Öncül: Sebep-sonuç yasası hâdis (sonradan olan) varlıklar içindir. | 2. Öncül: Vâcibü'l-Vücûd ezeli ve zamandan münezzehtir. | Netice: Ezeli olan için 'kim yarattı?' sorusu kategori hatasıdır.",
+        likes: 69,
+        comments: []
+      },
+      {
+        id: 5,
+        cat: "bilim",
+        catLabel: "Bilim ve Kozmoloji",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "Doğa Yasaları ve Âdetullah (Sünnetullah)",
+        claim: "İtiraz: Fizik ve kimya yasaları evreni kendi kendine işletiyor; ilahi iradeye ihtiyaç kalmadı.",
+        answer: "Klasik Kelam: İmam Gazâlî'nin Tehâfüt'te ortaya koyduğu üzere doğa yasaları 'fail' (iş yapan) değil, Allah'ın evrendeki düzenli yaratma alışkanlığının (Âdetullah) tasviridir. Yerçekimi yasası taşı düşürmez; taşın düşüş düzenini tarif eder.",
+        modern: "Bilim Felsefesi: Doğa yasaları betimleyicidir (descriptive), kural koyucu (prescriptive) fail değildir. Matematiksel denklemler kendi başlarına maddeye enerji veya hareket veremez; yasaların varlığı bir yasa koyucuyu gerektirir.",
+        logic: "1. Öncül: Doğa yasaları tasvir edicidir, yaratıcı fail değildir. | 2. Öncül: Düzenli işleyiş ilim ve irade gerektirir. | Netice: Bilimsel yasalar Yaratıcı'nın alternatifi değil, fiilinin düzenidir.",
+        likes: 53,
+        comments: []
+      },
+      {
+        id: 6,
+        cat: "bilinc",
+        catLabel: "Zihin, İrade ve Ahlak",
+        author: "Kelam Kürsüsü",
+        date: "Sabit Başlık",
+        title: "Bilinç, Benlik ve Materyalizmin Açmazı",
+        claim: "İtiraz: İnsan bilinci sadece beyindeki nöronların kimyasal ve elektriksel tepkimelerinden ibarettir.",
+        answer: "Klasik Kelam: Kelamcılara göre idrak, irade ve akıl yürütme sadece cansız ve şuursuz atomların (cüz-i lâ yetecezzâ) mekanik çarpışmasıyla açıklanamaz; ruh ve şuur madde üstü bir hakikate dayanır.",
+        modern: "Zihin Felsefesi: David Chalmers'ın 'Bilincin Zor Problemi' ve Thomas Nagel'in belirttiği üzere, öznel deneyim (qualia), acı hissi veya estetik algı nöron ateşlemelerine indirgenemez.",
+        logic: "1. Öncül: Şuursuz ve kör maddeden kendi başına öznel bilinç doğamaz. | 2. Öncül: İnsanda akıl, irade ve öznel bilinç mevcuttur. | Netice: Materyalizm insan zihnini açıklamakta yetersizdir.",
+        likes: 49,
+        comments: []
+      }
+    ];
+
+    const simData = [
+      [
+        "1. İddia: Evren ezeli olabilir, bir başlangıca gerek yoktur.",
+        "2. Çelişki Tespiti: Eğer evren ezeli olsaydı, bugüne gelene kadar sonsuz sayıda gün ve olayın yaşanıp bitmiş olması gerekirdi. Ancak tamamlanmış bir sonsuzluk (bilfiil teselsül) matematiksel ve mantıksal olarak imkânsızdır.",
+        "3. Kelâmî Delil (Hudûs): Evrendeki her parça sürekli hareket ve değişim (araz) içindedir. Değişen her şey sonradan olmuştur (hâdistir). Termodinamiğin entropi yasası da evrenin enerjisinin tükenmekte olduğunu, dolayısıyla ezeli olmadığını gösterir.",
+        "4. İlzam Neticesi: Ezeli olmayan ve kendi kendini yokluktan çıkaramayan evren, zorunlu olarak ezeli bir Muhdis (Yaratıcı) tarafından var edilmiştir."
+      ],
+      [
+        "1. İddia: Her şeyin bir yaratıcısı varsa Tanrı'yı kim yarattı?",
+        "2. Çelişki Tespiti: Bu soru 'Her şey yaratılmıştır' gibi yanlış bir ön kabule dayanır. Eğer her şey yaratılmış olsaydı, yaratma zinciri hiç başlayamaz ve bugün hiçbir şey var olmazdı.",
+        "3. Kelâmî Delil (Vâcibü'l-Vücûd): Doğru önerme 'Sonradan var olan (mümkün) her şeyin bir yaratıcısı vardır' şeklindedir. Tanrı yaratılmış (mahlûk) değil, yaratıcıdır (Hâlık).",
+        "4. İlzam Neticesi: Zaman ve sebep-sonuç kanunu evrenin içindeki varlıklar içindir. Zamanı yaratan Zorunlu Varlık için 'ne zaman/kim yarattı' sorusu mantıksal kategori hatasıdır."
+      ],
+      [
+        "1. İddia: Bilim doğa yasalarını keşfetti; artık Tanrı'ya gerek kalmadı.",
+        "2. Çelişki Tespiti: Bir makinenin çalışma prensibini ve dişlilerinin nasıl döndüğünü çözmek, o makinenin bir mühendisi olmadığı anlamına gelmez. Mekanizmayı açıklamak faili inkâr etmek değildir.",
+        "3. Kelâmî Delil (Âdetullah): Yerçekimi veya elektromanyetizma yasaları bilinçsiz ve cansız kurallardır; maddeye ne yapacağını kendileri emredemez. Yasalar, Allah'ın evrendeki düzenli yaratmasının (Sünnetullah) matematiksel tarifidir.",
+        "4. İlzam Neticesi: Bilim 'nasıl' sorusunu cevaplar; 'neden ve kim tarafından' sorusunun cevabı ise İlim ve İrade sahibi Yaratıcıdır."
+      ],
+      [
+        "1. İddia: Dünyada kötülük ve acı varsa mutlak iyi bir Tanrı olamaz.",
+        "2. Çelişki Tespiti: Kötülük kavramını tanımlayabilmek için önce nesnel bir 'iyilik ve adalet' ölçütüne ihtiyaç vardır. Ateist materyalizmde ise evren kör atomlardan ibarettir; nesnel iyi ve kötü yoktur.",
+        "3. Kelâmî Delil (İmtihan ve Kesb): Dünya mutlak mükemmellik yeri (Cennet) değil, özgür iradenin sınandığı imtihan alanıdır. İyiliğin erdem sayılması için kötülüğü seçme ihtimalinin de açık olması gerekir.",
+        "4. İlzam Neticesi: Sınırlı insan aklının bir olaydaki hikmeti hemen görememesi, o olayda hikmet bulunmadığını göstermez; aksine adaletin tam tecellisi için ahiretin varlığını gerekli kılar."
+      ]
+    ];
+
+    const glossaryData = [
+      { term: "Hudûs", desc: "Yok iken sonradan var olma. Evrendeki her şeyin değişim taşıdığı için hâdis (sonradan yaratılmış) olduğunu ispatlayan temel kelam delili." },
+      { term: "Vâcibü'l-Vücûd", desc: "Varlığı kendi zatından olan, yokluğu düşünülemeyen, başlangıcı ve sonu bulunmayan Zorunlu Varlık (Allah)." },
+      { term: "Mümkinü'l-Vücûd", desc: "Var olması da yok olması da aklen eşit olan, varlığa çıkabilmek için bir tercih ediciye (Yaratıcıya) muhtaç varlıklar." },
+      { term: "Teselsül", desc: "Sebep-sonuç veya yaratıcı-yaratılan zincirinin sonsuza dek geriye gitmesi. Aklen ve mantıken batıl (imkânsız) kabul edilir." },
+      { term: "Devir (Kısır Döngü)", desc: "A'nın B'yi, B'nin de A'yı yaratması durumu. Bir şeyin kendisinden önce var olmasını gerektirdiği için aklen muhaldir." },
+      { term: "Âdetullah / Sünnetullah", desc: "Allah'ın evrende sebepler ve sonuçlar arasında kurduğu düzenli işleyiş ve doğa kanunları." },
+      { term: "Araz ve Cevher", desc: "Cevher kendi başına yer kaplayan öz; araz ise hareket, sükûn, renk gibi cevherde sonradan ortaya çıkan geçici niteliklerdir." },
+      { term: "Kesb", desc: "İnsanın özgür iradesiyle bir fiile yönelmesi ve Allah'ın da o fiili yaratması; kulun sorumluluğunu açıklayan kelam kavramı." }
+    ];
+
+    let topics = JSON.parse(localStorage.getItem("mizan_topics_v2")) || defaultTopics;
+    let currentUser = JSON.parse(localStorage.getItem("mizan_user")) || null;
+    let currentCat = "all";
+    let isRegisterMode = false;
+    let simStep = 0;
+
+    function saveTopics() {
+      localStorage.setItem("mizan_topics_v2", JSON.stringify(topics));
+    }
+
+    function renderAuth() {
+      const bar = document.getElementById("authBar");
+      if (currentUser) {
+        bar.innerHTML = `
+          <span style="font-size:0.82rem; color:var(--gold);">● ${currentUser.name}</span>
+          <button class="btn" onclick="logout()">Çıkış</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <button class="btn" onclick="openAuth(false)">E-posta Girişi</button>
+          <button class="btn btn-gold" onclick="openAuth(true)">Kayıt Ol</button>
+        `;
+      }
+    }
+
+    function openAuth(register) {
+      isRegisterMode = register;
+      document.getElementById("authModalTitle").textContent = register ? "E-posta ile Kayıt Ol" : "E-posta ile Giriş Yap";
+      document.getElementById("nameGroup").style.display = register ? "block" : "none";
+      document.getElementById("toggleAuthMode").textContent = register
+        ? "Zaten hesabın var mı? Giriş yap"
+        : "Hesabın yok mu? E-posta ile kayıt ol";
+      document.getElementById("authModal").classList.add("show");
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("mizan_user");
+      renderAuth();
+    }
+
+    document.getElementById("toggleAuthMode").addEventListener("click", (e) => {
+      e.preventDefault();
+      openAuth(!isRegisterMode);
+    });
+
+    document.getElementById("closeAuthModal").addEventListener("click", () => {
+      document.getElementById("authModal").classList.remove("show");
+    });
+
+    document.getElementById("submitAuth").addEventListener("click", () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value.trim();
+      const nameInput = document.getElementById("authName").value.trim();
+
+      if (!email || !email.includes("@") || pass.length < 4) {
+        alert("Lütfen geçerli bir e-posta adresi ve en az 4 karakterli şifre girin.");
+        return;
+      }
+
+      const displayName = isRegisterMode && nameInput ? nameInput : email.split("@")[0];
+      currentUser = { name: displayName, email };
+      localStorage.setItem("mizan_user", JSON.stringify(currentUser));
+      document.getElementById("authModal").classList.remove("show");
+      renderAuth();
+    });
+
+    function updateCounts() {
+      document.getElementById("cnt-all").textContent = topics.length;
+      ["ispat", "itiraz", "bilim", "bilinc"].forEach((c) => {
+        document.getElementById("cnt-" + c).textContent = topics.filter((t) => t.cat === c).length;
+      });
+    }
+
+    function renderTopics() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const container = document.getElementById("topicsContainer");
+      container.innerHTML = "";
+
+      const filtered = topics.filter((t) => {
+        const matchCat = currentCat === "all" || t.cat === currentCat;
+        const matchText =
+          t.title.toLowerCase().includes(q) ||
+          t.claim.toLowerCase().includes(q) ||
+          t.answer.toLowerCase().includes(q) ||
+          (t.modern && t.modern.toLowerCase().includes(q)) ||
+          t.logic.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      filtered.forEach((t) => {
+        const card = document.createElement("div");
+        card.className = "topic-card";
+        const commentsHtml = t.comments
+          .map(
+            (c) => `
+          <div class="comment-item">
+            <div class="comment-author">${c.author}</div>
+            <div>${c.text}</div>
+          </div>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="topic-meta">
+            <span class="tag">${t.catLabel}</span>
+            <span>Yazar: <strong>${t.author}</strong> • ${t.date}</span>
+          </div>
+          <h2 class="topic-title">${t.title}</h2>
+          <div class="box-claim">${t.claim}</div>
+          <div class="box-answer">${t.answer}</div>
+          ${t.modern ? `<div class="box-modern">${t.modern}</div>` : ""}
+          <div class="syllogism"><strong>Mantıksal Kıyas:</strong> ${t.logic}</div>
+          <div class="topic-actions">
+            <button class="btn" onclick="likeTopic(${t.id})">▲ Tahkiki Beğen (${t.likes})</button>
+            <button class="btn" onclick="toggleComments(${t.id})">💬 Müzakere (${t.comments.length})</button>
+          </div>
+          <div class="comments-area" id="comments-${t.id}">
+            ${commentsHtml || '<div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Henüz müzakere yorumu eklenmemiş.</div>'}
+            <div class="comment-form">
+              <input type="text" id="cinput-${t.id}" placeholder="Müzakere katkınızı yazın..." />
+              <button class="btn btn-gold" onclick="addComment(${t.id})">Gönder</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateCounts();
+    }
+
+    function likeTopic(id) {
+      const t = topics.find((item) => item.id === id);
+      if (t) {
+        t.likes += 1;
+        saveTopics();
+        renderTopics();
+      }
+    }
+
+    function toggleComments(id) {
+      document.getElementById("comments-" + id).classList.toggle("open");
+    }
+
+    function addComment(id) {
+      if (!currentUser) {
+        openAuth(false);
+        return;
+      }
+      const input = document.getElementById("cinput-" + id);
+      const text = input.value.trim();
+      if (!text) return;
+      const t = topics.find((item) => item.id === id);
+      if (t) {
+        t.comments.push({ author: currentUser.name, text });
+        saveTopics();
+        renderTopics();
+        document.getElementById("comments-" + id).classList.add("open");
+      }
+    }
+
+    document.getElementById("newTopicBtn").addEventListener("click", () => {
+      if (!currentUser) {
+        openAuth(false);
+        return;
+      }
+      document.getElementById("topicModal").classList.add("show");
+    });
+
+    document.getElementById("closeTopicModal").addEventListener("click", () => {
+      document.getElementById("topicModal").classList.remove("show");
+    });
+
+    document.getElementById("saveTopicBtn").addEventListener("click", () => {
+      const catSelect = document.getElementById("topicCat");
+      const title = document.getElementById("topicTitleInput").value.trim();
+      const claim = document.getElementById("topicClaimInput").value.trim();
+      const answer = document.getElementById("topicAnswerInput").value.trim();
+      const modern = document.getElementById("topicModernInput").value.trim();
+      const logic = document.getElementById("topicLogicInput").value.trim();
+
+      if (!title || !claim || !answer) {
+        alert("Lütfen başlık, itiraz ve kelam cevabı alanlarını doldurun.");
+        return;
+      }
+
+      topics.unshift({
+        id: Date.now(),
+        cat: catSelect.value,
+        catLabel: catSelect.options[catSelect.selectedIndex].text,
+        author: currentUser.name,
+        date: new Date().toLocaleDateString("tr-TR"),
+        title,
+        claim: "İtiraz: " + claim,
+        answer: "Klasik Kelam: " + answer,
+        modern: modern ? "Modern Bilim / Felsefe: " + modern : "",
+        logic: logic || "Akli ve mantıksal delillerle temellendirilmiştir.",
+        likes: 1,
+        comments: []
+      });
+
+      saveTopics();
+      document.getElementById("topicModal").classList.remove("show");
+      document.getElementById("topicTitleInput").value = "";
+      document.getElementById("topicClaimInput").value = "";
+      document.getElementById("topicAnswerInput").value = "";
+      document.getElementById("topicModernInput").value = "";
+      document.getElementById("topicLogicInput").value = "";
+      renderTopics();
+    });
+
+    document.getElementById("catList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      renderTopics();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTopics);
+
+    // Sekme Geçişleri
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".view-section").forEach((v) => v.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.view).classList.add("active");
+      });
+    });
+
+    // Simülatör
+    function renderSim() {
+      const idx = parseInt(document.getElementById("simSelect").value, 10);
+      const steps = simData[idx];
+      const out = document.getElementById("simOutput");
+      out.innerHTML = "";
+      for (let i = 0; i <= simStep && i < steps.length; i++) {
+        const div = document.createElement("div");
+        div.className = "sim-step";
+        div.textContent = steps[i];
+        out.appendChild(div);
+      }
+    }
+
+    document.getElementById("simSelect").addEventListener("change", () => {
+      simStep = 0;
+      renderSim();
+    });
+
+    document.getElementById("nextSimStepBtn").addEventListener("click", () => {
+      const idx = parseInt(document.getElementById("simSelect").value, 10);
+      if (simStep < simData[idx].length - 1) {
+        simStep++;
+        renderSim();
+      }
+    });
+
+    document.getElementById("resetSimBtn").addEventListener("click", () => {
+      simStep = 0;
+      renderSim();
+    });
+
+    // Sözlük
+    function renderGlossary() {
+      const grid = document.getElementById("glossaryGrid");
+      grid.innerHTML = glossaryData
+        .map(
+          (g) => `
+        <div class="term-card">
+          <h4>${g.term}</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted);">${g.desc}</p>
+        </div>`
+        )
+        .join("");
+    }
+
+    renderAuth();
+    renderTopics();
+    renderSim();
+    renderGlossary();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
